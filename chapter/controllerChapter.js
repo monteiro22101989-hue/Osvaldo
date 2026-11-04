@@ -215,12 +215,33 @@ router.get("/chapter/read/:id",adminauth,(req,res) =>{
         if(!chapters){
             res.redirect("/chapter/index")
         }
-        res.render("chapter/read",{
-            chapters: chapters
+
+        Chapter.findOne({
+            where:{
+                order:{
+                    [Op.lt]: chapters.order // lt = less than
+                }
+            },
+            order:[['order','DESC']]
+        }).then(previous =>{
+            Chapter.findOne({
+                where:{
+                    order:{
+                        [Op.gt]: chapters.order // greater than
+                    }
+                },
+                order:[['order','ASC']]
+            }).then(next =>{
+                res.render("chapter/read",{
+                chapters: chapters,
+                previous:previous,
+                next:next
+                })
+            }).catch((error)=>{
+                console.log("error",error);
+                res.redirect("/chapter/index")
+             })
         })
-    }).catch((error)=>{
-        console.log("error",error);
-        res.redirect("/chapter/index")
     })
 })
 
@@ -232,7 +253,7 @@ router.get("/chapter/page/:num",adminauth,(req,res) =>{
     if(isNaN(page) || page == 1){
         offset = amount;
     }else{
-        offset = (parseInt(page)) * amount;
+        offset = (parseInt(page) - 1) * amount;
     }
 
     Chapter.findAndCountAll({

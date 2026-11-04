@@ -32,6 +32,7 @@
                             id="title"
                             name="title"
                             required
+                            value="<%-title || '' %>"
                         >
                     </div>
 
@@ -43,6 +44,7 @@
                             id="type"
                             name="type"
                             required
+                            value = "<%=type || ''%>"
                         >
                     </div>
 
@@ -66,7 +68,7 @@
                         id="content"
                         name="content"
                         rows="10"
-                    ></textarea>
+                    ><%-content || ''%></textarea>
                 </div>
 
                 <div class="chapter-edit-actions">

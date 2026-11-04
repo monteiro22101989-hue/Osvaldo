@@ -491,7 +491,7 @@ body {
 }
 
 /* Botões de editar e eliminar */
-.character-page .btn-edit-character,
+.btn-edit-character,
 .chapter-page .btn-chapter-edit,
 .summary-page .btn-summary-edit {
     padding: 7px 12px;
@@ -504,7 +504,7 @@ body {
     text-decoration: none;
 }
 
-.character-page .btn-edit-character:hover,
+.btn-edit-character:hover,
 .chapter-page .btn-chapter-edit:hover,
 .summary-page .btn-summary-edit:hover {
     background: #314755;
@@ -3522,4 +3522,115 @@ css
 .back-to-login:hover {
     color: #ffffff;
     opacity: 1;
+}
+
+/* ===== NAVEGAÇÃO ENTRE CAPÍTULOS ===== */
+
+.chapter-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 35px;
+    padding: 20px 0;
+    border-top: 1px solid var(--narneiro-border);
+}
+
+.chapter-navigation a {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 1px solid rgba(213, 180, 119, 0.4);
+    border-radius: 5px;
+    background: #19242d;
+    color: var(--narneiro-gold);
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.chapter-navigation a:hover {
+    background: #263640;
+    border-color: var(--narneiro-gold);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .chapter-navigation {
+        gap: 10px;
+    }
+
+    .chapter-navigation a {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+/* Character action buttons */
+
+.character-read-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 35px 0;
+}
+
+.character-read-actions form {
+    margin: 0;
+}
+
+.btn-character-edit,
+.btn-character-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 140px;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Edit button */
+
+.btn-character-edit {
+    background: #d5b477;
+    color: #101820;
+    border: 1px solid #d5b477;
+}
+
+.btn-character-edit:hover {
+    background: transparent;
+    color: #d5b477;
+}
+
+/* Delete button */
+
+.btn-character-delete {
+    background: transparent;
+    color: #c96b6b;
+    border: 1px solid #c96b6b;
+}
+
+.btn-character-delete:hover {
+    background: #c96b6b;
+    color: #ffffff;
+}
+
+/* Mobile */
+
+@media (max-width: 576px) {
+    .character-read-actions {
+        flex-direction: column;
+    }
+
+    .btn-character-edit,
+    .btn-character-delete {
+        width: 100%;
+    }
 }

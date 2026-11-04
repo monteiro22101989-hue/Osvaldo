@@ -52,7 +52,11 @@ router.get("/summary/index", adminauth,(req,res) =>{
 router.get("/summary/admin/new", adminauth,(req,res) =>{
     res.render("summary/admin/new",{
         message: null,
-        messageType: "success"
+        messageType: "success",
+        title: '',
+        content: '',
+        type:'',
+        order:''
     })
 })
 
@@ -64,48 +68,97 @@ router.post("/summary/admin/save",adminauth,(req,res)=>{
 
     console.log("dados chegaram:", req.body)
 
-    if(title && content){
-        Summary.create({
+    Summary.findOne({
+        where:{
+            order:order
+        }
+    }).then( summary =>{
+        if(summary){
+            return res.render("summary/admin/new",{
+            message: "Capitulo ja existente",
+            messageType: "danger",
             title: title,
             content: content,
             type:type,
-            order: order
-        }).then( () => {
-            res.render("summary/admin/new",{
-                message: "Summary created",
-                messageType: "success"
-            })
-        }).catch(error =>{
-            console.log(error);
-            res.status(500).send("erro to create summary")
+            order:order
+        })
+        } else{
+            if(title && content){
+                Summary.create({
+                    title: title,
+                    content: content,
+                    type:type,
+                    order: order
+                }).then( () => {
+                    res.render("summary/admin/new",{
+                        message: "Summary created",
+                        messageType: "success",
+                        title: title,
+                        content: content,
+                        type:type,
+                        order:order
+                    })
+                }).catch(error =>{
+                    console.log(error);
+                    res.status(500).send("erro to create summary")
 
-        })
-    }else{
-        res.render("summary/admin/new",{
-            message:"error to create summary",
-            messageType:"danger"
-        })
-    }
+                })
+            }else{
+                res.render("summary/admin/new",{
+                    message:"error to create summary",
+                    messageType:"danger",
+                    title: title,
+                    content: content,
+                    type:type,
+                    order:order
+                })
+            }
+        }
+                
+    })
+    
 })
 
 router.get("/summary/read/:id",adminauth,(req,res)=>{
     var id = req.params.id;
-
-
+    
     if(id){
+
         Summary.findByPk(id).then( summary =>{
 
             if(!summary){
                 return res.redirect("/summary/index");
             }
 
-            res.render("summary/read", {
-                summary:summary,
-                message: null,
-                messageType: "success"
+            Summary.findOne({
+                where:{
+                    order:{
+                        [Op.lt]: summary.order
+                    }
+                },
+                order:[['order','DESC']]
+            }).then(previous =>{
+                Summary.findOne({
+                    where:{
+                        order:{
+                            [Op.gt]: summary.order
+                        }
+                    },
+                    order:[['order','ASC']]
+                }).then(next =>{
+                    res.render("summary/read",{
+                        summary:summary,
+                        previous:previous,
+                        next:next,
+                        message:null,
+                        messageType:"success"
+                    })
+                }).catch((error) =>{
+                    console.log("error",error);
+                    res.redirect("/summary/index")
+                })
             })
-        }).catch(error =>{
-            console.log("error:", error)
+
         })
     }else{
         res.redirect("/summary/index")
@@ -195,10 +248,10 @@ router.get("/summary/page/:num",adminauth,(req,res) =>{
     var amount = 10;
 
    
-    if(isNaN(page) || page ==1) {
-        offset = amount;
+    if(isNaN(page) || page == 1) {
+        offset = 0;
     } else{
-        offset = (parseInt(page)) * amount
+        offset = (parseInt(page) - 1) * amount;
     }
 
     Summary.findAndCountAll({

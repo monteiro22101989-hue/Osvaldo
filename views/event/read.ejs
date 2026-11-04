@@ -67,7 +67,21 @@
             </footer>
 
         </article>
+        <div class="chapter-navigation">
 
+            <% if(previous) { %>
+                <a href="/character/read/<%= previous.id %>">
+                    &larr; Previous Character
+                </a>
+            <% } %>
+
+            <% if(next) { %>
+                <a href="/character/read/<%= next.id %>">
+                    Next Character &rarr;
+                </a>
+            <% } %>
+
+        </div>
     </div>
 </div>
 </div>

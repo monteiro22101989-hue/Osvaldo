@@ -93,12 +93,38 @@ router.get("/event/read/:id",adminauth,(req,res)=>{
     if(id){
         Event.findByPk(id)
         .then(events =>{
-            res.render("event/read",{
-                events:events
-            })
-        }).catch(error =>{
-            console.log("error", error)
-        })    
+            if(!events){
+                res.redirect("/event/index")
+            }   
+            Event.findOne({
+                where:{
+                    id:{
+                        [Op.lt]: events.id
+                    }
+                },
+                order:[['id','DESC']]
+            }).then(previous => {
+                Event.findOne({
+                    where:{
+                        id: {
+                            [Op.gt]: events.id 
+                        }
+                    },
+                    order:[['id','DESC']]
+                }).then(next =>{
+                    res.render("event/read",{
+                        events: events,
+                        previous: previous,
+                        next:next
+                    })
+                }).catch((error) =>{
+                    console.log("error to find the event")
+                    res.redirect("/event/index")
+                })
+            }).catch(error =>{
+                console.log("error", error)
+            })        
+        }) 
     }   
 })
 
@@ -186,7 +212,7 @@ router.get("/event/page/:num",adminauth,(req,res) =>{
     if(isNaN(page) || page == 1){
         offset = amount;
     }else{
-        offset = (parseInt(page)) * amount;
+        offset = (parseInt(page)-1) * amount;
     }
     Event.findAndCountAll({
         limit: amount,

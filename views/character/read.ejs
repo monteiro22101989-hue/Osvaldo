@@ -1,97 +1,187 @@
 
 <%- include("../partials/header") %>
 <%- include("../partials/navbar") %>
+
 <div class="narneiro-background">
-<div class="character-read-page">
-    <div class="character-read-container">
 
-        <a href="/character/index" class="character-read-back">
-            &larr; Voltar para os personagens
-        </a>
+    <div class="character-read-page">
 
-        <article class="character-scroll">
+        <div class="character-read-container">
 
-            <div class="character-scroll-ornament">
-                
+            <a href="/character/index" class="character-read-back">
+                &larr; Voltar para os personagens
+            </a>
+
+            <article class="character-scroll">
+
+                <div class="character-scroll-ornament">
+                </div>
+
+                <header class="character-read-header">
+
+                    <span class="character-read-label">
+                        The Chronicles of Narneiro
+                    </span>
+
+                    <h1 class="character-read-title">
+                        <%= characters.name %>
+                    </h1>
+
+                    <span class="character-read-id">
+                        Character #<%= characters.id %>
+                    </span>
+
+                    <% if (characters.nickname) { %>
+                        <p class="character-read-nickname">
+                            "<%= characters.nickname %>"
+                        </p>
+                    <% } %>
+
+                </header>
+
+                <% if (characters.image) { %>
+                    <div class="character-read-image">
+                        <img
+                            src="<%= characters.image %>"
+                            alt="Imagem de <%= characters.name %>"
+                        >
+                    </div>
+                <% } %>
+
+                <section class="character-read-section">
+
+                    <h2>Appearance</h2>
+
+                    <div class="character-read-content">
+                        <%- characters.appearance || "No information available." %>
+                    </div>
+
+                </section>
+
+                <section class="character-read-section">
+
+                    <h2>Personality</h2>
+
+                    <div class="character-read-content">
+                        <%- characters.personality || "No information available." %>
+                    </div>
+
+                </section>
+
+                <section class="character-read-section">
+
+                    <h2>Story</h2>
+
+                    <div class="character-read-content">
+                        <%- characters.story || "No information available." %>
+                    </div>
+
+                </section>
+
+                <section class="character-read-section">
+
+                    <h2>Goals</h2>
+
+                    <div class="character-read-content">
+                        <%- characters.goals || "No information available." %>
+                    </div>
+
+                </section>
+
+                <section class="character-read-section">
+
+                    <h2>Current State</h2>
+
+                    <div class="character-read-content">
+                        <%- characters.state || "No information available." %>
+                    </div>
+
+                </section>
+
+                <section class="character-read-section">
+
+                    <h2>State in the Story</h2>
+
+                    <div class="character-read-content">
+                        <%- characters.state_on_story || "No information available." %>
+                    </div>
+
+                </section>
+
+                <!-- Character actions -->
+                <div class="character-read-actions">
+
+                    <a
+                        class="btn-character-edit"
+                        href="/character/admin/update/<%= characters.id %>">
+
+                        <i class="fas fa-edit"></i>
+                        Editar
+
+                    </a>
+
+                    <form
+                        action="/character/delete"
+                        method="post"
+                        onsubmit="return confirmDelete(this);">
+
+                        <input
+                            type="hidden"
+                            name="id"
+                            value="<%= characters.id %>"
+                        >
+
+                        <button
+                            type="submit"
+                            class="btn-character-delete">
+
+                            <i class="fas fa-trash-alt"></i>
+                            Excluir
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <footer class="character-read-footer">
+
+                    End of character record
+
+                    <span>❦</span>
+
+                </footer>
+
+            </article>
+
+            <div class="chapter-navigation">
+
+                <% if (previous) { %>
+                    <a href="/character/read/<%= previous.id %>">
+                        &larr; Previous Character
+                    </a>
+                <% } %>
+
+                <% if (next) { %>
+                    <a href="/character/read/<%= next.id %>">
+                        Next Character &rarr;
+                    </a>
+                <% } %>
+
             </div>
 
-            <header class="character-read-header">
-                <span class="character-read-label">
-                    The Chronicles of Narneiro
-                </span>
-
-                <h1 class="character-read-title">
-                    <%= characters.name %>
-                </h1>
-
-                <span class="character-read-id">
-                    Character #<%= characters.id %>
-                </span>
-
-                <% if (characters.nickname) { %>
-                    <p class="character-read-nickname">
-                        "<%= characters.nickname %>"
-                    </p>
-                <% } %>
-            </header>
-             <% if (characters.image) { %>
-                <div class="character-read-image">
-                    <img
-                        src="<%= characters.image %>"
-                        alt="Imagem de <%= characters.name %>"
-                    >
-                </div>
-            <% } %>
-            <section class="character-read-section">
-                <h2>Appearance</h2>
-                <div class="character-read-content">
-                    <%- characters.appearance || "No information available." %>
-                </div>
-            </section>
-
-            <section class="character-read-section">
-                <h2>Personality</h2>
-                <div class="character-read-content">
-                    <%- characters.personality || "No information available." %>
-                </div>
-            </section>
-
-            <section class="character-read-section">
-                <h2>Story</h2>
-                <div class="character-read-content">
-                    <%- characters.story || "No information available." %>
-                </div>
-            </section>
-
-            <section class="character-read-section">
-                <h2>Goals</h2>
-                <div class="character-read-content">
-                    <%- characters.goals || "No information available." %>
-                </div>
-            </section>
-
-            <section class="character-read-section">
-                <h2>Current State</h2>
-                <div class="character-read-content">
-                    <%- characters.state || "No information available." %>
-                </div>
-            </section>
-
-            <section class="character-read-section">
-                <h2>State in the Story</h2>
-                <div class="character-read-content">
-                    <%- characters.state_on_story || "No information available." %>
-                </div>
-            </section>
-
-            <footer class="character-read-footer">
-                End of character record
-                <span>❦</span>
-            </footer>
-
-        </article>
+        </div>
 
     </div>
+
 </div>
-</div>
+
+<script>
+    function confirmDelete(form) {
+        return confirm(
+            "Tens a certeza de que queres excluir esta personagem?"
+        );
+    }
+</script>
+
 <%- include("../partials/footer") %>

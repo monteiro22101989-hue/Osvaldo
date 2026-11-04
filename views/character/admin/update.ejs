@@ -18,11 +18,40 @@
                     Update your character's details, personality and story.
                 </p>
             </div>
+            
 
             <!-- Edit character form -->
             <div class="chapter-edit-panel">
 
-                <form action="/character/save" method="POST">
+                <form action="/character/save" method="POST" enctype="multipart/form-data">
+                                        
+                                        <!-- Character image -->
+                    <div class="chapter-edit-group">
+                        <label for="image">
+                            Character Image
+                        </label>
+
+                        <div>
+                            <img
+                                id="imagePreview"
+                                src="<%= characters.image || '/img/default-character.png' %>"
+                                alt="Character image"
+                                style="width: 180px; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 15px;"
+                            >
+                        </div>
+
+                        <input
+                            type="file"
+                            class="form-control"
+                            id="image"
+                            name="image"
+                            accept="image/jpeg,image/png,image/webp,image/gif"
+                        >
+
+                        <small>
+                            Select a new image if you want to change the current one.
+                        </small>
+                    </div>
 
                     <!-- Character name and nickname -->
                     <div class="chapter-edit-grid">

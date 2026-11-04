@@ -111,7 +111,7 @@ router.post("/character/admin/save",adminauth, upload.single("image"), (req,res)
 
 router.post("/character/delete",adminauth, (req,res) =>{
     var id = req.body.id;
-
+    
     Character.findByPk(id).then(characters =>{
         if(!characters){
             return null //res.redirect("/character/index");
@@ -133,18 +133,44 @@ router.post("/character/delete",adminauth, (req,res) =>{
 router.get("/character/read/:id",adminauth, (req,res) =>{
     var id = req.params.id;
     if(id){
+        
         Character.findByPk(id).then(characters =>{
-            res.render("character/read",{
-                characters: characters
-            })
-        }).catch((error)=>{
-            console.log("error to find the character");
-            res.redirect("/character/index")
+            if(!characters){
+                res.redirect("/character/index")
+            }
+            
+            Character.findOne({
+                where:{
+                    id:{
+                        [Op.lt]:characters.id
+                    }
+                },
+                order:[['id','DESC']]
+            }).then(previous =>{
+                Character.findOne({
+                    where:{
+                        id:{
+                            [Op.gt]: characters.id,
+                        }
+                    },
+                    order:[['id','ASC']]
+                }).then(next =>{
+                    
+                    res.render("character/read",{
+                        characters: characters,
+                        previous:previous,
+                        next:next
+                    })
+                }).catch(error =>{
+                    console.log(error);
+                    res.redirect("/character/index");
+                })
+            }).catch((error)=>{
+                console.log("error to find the character");
+                res.redirect("/character/index")
+            })   
         })
-    }else{
-        res.redirect("/character/index")
     }
-
 })
 
 router.get("/character/admin/update/:id",adminauth,(req,res) =>{
@@ -179,6 +205,11 @@ router.post("/character/save",adminauth,(req,res) =>{
     var state = req.body.state;
     var state_on_story = req.body.stateStory;
     var id = req.body.id;
+    var image = null
+
+    if(req.file){
+        image = "/uploads/" + req.file.filename;
+    }
 
     if(name){
         Character.update({
@@ -190,7 +221,8 @@ router.post("/character/save",adminauth,(req,res) =>{
             story: story,
             gols: gols,
             state: state,
-            state_on_story: state_on_story
+            state_on_story: state_on_story,
+            image: image
         },{
 
             where:{
