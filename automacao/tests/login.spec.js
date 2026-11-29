@@ -102,7 +102,7 @@ test.describe('login validations',()=>{
         await expect(page).toHaveURL('http://localhost:3000/user/login')
     })
 
-    test.only('access protected page after log out', async ({page}) =>{
+    test('access protected page after log out', async ({page}) =>{
         await page.locator("#email").fill("te@te.com");
         await page.locator("#password").fill("12345")
         await page.locator("[type$='submit']").click();

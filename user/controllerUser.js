@@ -85,47 +85,61 @@ router.post("/authenticate",(req,res) =>{
     var email = req.body.email;
     var pass = req.body.password;
 
-    
-    User.findOne({
-        where:{
-            email:email
-        }
-    }).then(user =>{
-        var correct = bcrypt.compareSync(pass, user.password);
+    if(!email || !pass){
 
-        console.log("Resultado da comparação:", correct);
+        return res.render("user/login",{
+            message: "please fill all the fields",
+            messageType: "danger"
+        })
+    }else{ 
+        User.findOne({
+            where:{
+                email:email
+            }
+        }).then(user =>{
 
-        if(email && pass){
             if(!user){
                 return res.render("user/login",{
-                    message: "Usuario nao encontrado",
-                    messageType:"danger"
-                })                    }
-                    // compara com o hash salvo
-            var correct = bcrypt.compareSync(pass, user.password);
-
-            if(correct){
-                req.session.user={
-                    id: user.id,
-                    email: user.email
-                }
-                res.redirect("/index")
-            }else{
-                res.render("user/login",{
-                    message: "Senha incorreta",
+                    message: "User not found",
                     messageType:"danger"
                 })
             }
-                
-        }else{
-            res.render("user/login",{
-                message:"preencha todos os campos",
-                messageType:"danger"
-            })
-        }
+            
+            var correct = bcrypt.compareSync(pass, user.password);
 
-    })
-    
+            console.log("Resultado da comparação:", correct);
+
+            if(email && pass){
+                if(!user){
+                    return res.render("user/login",{
+                        message: "Usuario nao encontrado",
+                        messageType:"danger"
+                    })                    }
+                        // compara com o hash salvo
+                var correct = bcrypt.compareSync(pass, user.password);
+
+                if(correct){
+                    req.session.user={
+                        id: user.id,
+                        email: user.email
+                    }
+                    res.redirect("/index")
+                }else{
+                    res.render("user/login",{
+                        message: "Senha incorreta",
+                        messageType:"danger"
+                    })
+                }
+                    
+            }else{
+                res.render("user/login",{
+                    message:"preencha todos os campos",
+                    messageType:"danger"
+                })
+            }
+
+        })
+    }   
 })
 
 router.get("/logout",(req,res)=>{

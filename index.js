@@ -66,7 +66,10 @@ app.use("/", controllerUser);
 
 app.get("/", (req, res) => {
     res.locals.paginaPublica = true;
-    res.render("user/login");
+    res.render("user/login",{
+        message: "success",
+        messageType:"success"
+    });
 });
 
 app.get("/index", adminauth,(req, res) => {
